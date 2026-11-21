@@ -1,0 +1,56 @@
+Purpose of build_cumulative_score_TOP1.py
+=============================================
+
+This script identifies genomic regions with cumulative evidence across three
+stage-specific Top1 GWAS comparisons.  It does not perform a new GWAS and it
+does not calculate a strain-level PRS.
+
+Inputs
+------
+Three gene-level summary tables are read from 4_GWAS_processed_results_TOP1.
+For every gene or multi-gene region, each table must contain:
+  - gene
+  - max_log10_pvalue
+
+The included comparisons are:
+  1. cagMinus_N30toN17_vs_cagPlus_N17toP14
+     (cagF-negative intermediate-low vs cagF-positive intermediate-low)
+  2. cagPlus_N17toP14_vs_gtP14
+     (cagF-positive intermediate-low vs cagF-positive high)
+  3. cagMinus_ltN30_vs_N30toN17
+     (cagF-negative low vs cagF-negative intermediate-low)
+
+The extreme comparison, GWAS 1, is deliberately excluded.
+
+Exclusion step
+--------------
+Using the strain-26695 GFF file, the script finds all annotations from HP0517
+through HP0549 inclusive.  Any summary-table entry containing one of these
+identifiers (including a multi-gene entry separated by '|') is omitted.  The
+excluded identifiers are saved separately.
+
+Calculation
+-----------
+For every remaining gene/region, the script takes its maximum -log10(P) from
+each of the three GWAS summaries.  A missing gene in one comparison receives
+a score of 0 for that component.  It then calculates:
+
+  sum_max_log10_pvalue = component_1 + component_2 + component_3
+
+Genes/regions are ranked from the largest cumulative score to the smallest;
+ties are ordered alphabetically by the gene/region string.
+
+Outputs
+-------
+1. GWAS_TOP1_cumulative_score_of_three_components.csv
+   Columns: gene, three component scores, and sum_max_log10_pvalue.
+
+2. excluded_gene_or_ID_HP0517_to_HP0549.txt
+   The exact GFF gene names/IDs excluded from the ranking.
+
+Interpretation
+--------------
+A high cumulative score identifies a gene or region with strong association
+signals across multiple sequential cagPAI-coadaptation transitions.  It is a
+ranking statistic based on maximum gene-level GWAS signals, not an effect size
+and not proof that the gene is causal.
