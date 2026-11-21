@@ -1,0 +1,14 @@
+Okinawa 25-isolate BactDating validation
+BactDating version: 1.1.4
+R random seed: 42
+MCMC iterations: 100000
+Fixed rate: 23.01656 substitutions per genome per year
+useRec: FALSE
+Posterior mean root date, conditional on the most sampled root placement: 1808.20
+BactDating root credible interval: 1760.22 to 1858.13
+Posterior frequency of the most sampled root placement in BactDating: 0.9182
+ESS from the final 500 retained samples, across sampled root placements:
+  Root date: 500.00
+  Sigma: 383.46
+  Alpha: 274.90
+These are diagnostics from one chain.
