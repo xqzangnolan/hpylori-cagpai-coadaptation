@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recalculate 9,622-strain PRS using Top1 SNP from every existing block.
+"""Recalculate >9,000-strain PRS using Top1 SNP from every existing block.
 
 The physical block definitions are not changed. The final Top3 set contains
 30 block_id units (10 multi-region candidate blocks and 20 singleton
