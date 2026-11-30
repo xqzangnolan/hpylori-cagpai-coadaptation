@@ -32,8 +32,8 @@ POPULATION_COLORS = {'hpAfrica2': '#000000',
 def main(all_isolates, cagf_negative, cagf_positive, output):
     panels = [
         ("all", "All isolates", all_isolates),
-        ("cagF_negative", r"$\mathit{cagF}^{-}$ isolates", cagf_negative),
-        ("cagF_positive", r"$\mathit{cagF}^{+}$ isolates", cagf_positive),
+        ("cagF_negative", r"$\mathbfit{cagF}^{\mathbf{-}}$ isolates", cagf_negative),
+        ("cagF_positive", r"$\mathbfit{cagF}^{\mathbf{+}}$ isolates", cagf_positive),
     ]
     plt.rcParams.update({"pdf.fonttype": 42, "font.family": "DejaVu Sans", "font.size": 6.8, "svg.fonttype": "none", "mathtext.default": "regular"})
     fig, axes = plt.subplots(1, 3, figsize=(210 / 25.4, 297 / 25.4), sharex=True)
@@ -46,6 +46,11 @@ def main(all_isolates, cagf_negative, cagf_positive, output):
         })
         assert table.partner.is_unique and {OUTGROUP, FOCAL, "Hardy"} <= set(table.partner)
         assert table.loc[table.partner.eq(FOCAL), "observed_difference"].item() == 0
+        table["observed_difference"] = -table["observed_difference"]
+        table["control_median"] = -table["control_median"]
+        lower = -table["control_p975"]
+        table["control_p975"] = -table["control_p025"]
+        table["control_p025"] = lower
         sources.append(table.assign(panel=letter, source=str(path)))
         y = np.arange(len(table))
         ax.axvline(0, color="#98A3AA", linestyle="--", lw=0.8)
@@ -64,7 +69,7 @@ def main(all_isolates, cagf_negative, cagf_positive, output):
         labels = [display_names.get(row.partner, row.partner)
                   for row in table.itertuples()]
         ax.set(yticks=y, yticklabels=labels, ylim=(16.65, -0.65),
-               xlim=(-42, 22), xticks=(-40, -20, 0, 20))
+               xlim=(-22, 42), xticks=(-20, 0, 20, 40))
         ax.set_title(title, fontsize=6.8, fontweight="bold")
         ax.spines[["top", "right"]].set_visible(False)
         ax.tick_params(axis="y", length=0, labelsize=6.8)
@@ -72,7 +77,7 @@ def main(all_isolates, cagf_negative, cagf_positive, output):
         ax.grid(axis="x", alpha=0.20)
         ax.set_axisbelow(True)
 
-    fig.supxlabel("Difference in mean cagPAI coadaptation PRS", x=(0.179 + 0.975) / 2,
+    fig.supxlabel("Difference in mean cagPAI coadaptation PRS (comparison group − hpAfrica2)", x=(0.179 + 0.975) / 2,
                   y=0.710, fontsize=6.8)
     fig.text(0.029, 0.963, "c", fontsize=10, fontweight="bold", va="bottom")
     control = Line2D([0], [0], color="#8C969F", marker="|", linewidth=0.75,
@@ -81,7 +86,7 @@ def main(all_isolates, cagf_negative, cagf_positive, output):
                frameon=False, fontsize=6.8)
     output.mkdir(parents=True, exist_ok=True)
     for suffix in ("pdf", "png", "svg"):
-        fig.savefig(output / f"Fig3c_combined.{suffix}", dpi=280)
+        fig.savefig(output / f"Fig3c_partner_minus_hpAfrica2.{suffix}", dpi=280)
     columns = ["panel", "partner", "n_partner", "observed_difference", "control_p025",
                "control_median", "control_p975", "source"]
     pd.concat(sources)[columns].to_csv(output / "Fig3c_plot_values.tsv", sep="\t", index=False)
