@@ -1,0 +1,23 @@
+# Haplotype and ancestry plots for the remaining populations
+
+These figures complement the four-population plot for hspSWEurope, hspEurasia, hpSahul and hspNEurope. Each row represents one strain. The heatmaps use the same 30 block-representative variants, allele states and PRS colour scale as the four-population plot.
+
+| Folder | Populations | Strains |
+| --- | --- | ---: |
+| [Africa](Africa/) | hpAfrica2, hpNEAfrica, hspCNEAfrica, hspAfrica1SAfrica, hspAfrica1WAfrica | 991 |
+| [Asia](Asia/) | hspEAsia, hpAsia2, hspNorthAsia, hspSAsia, hspUral | 3,975 |
+| [Americas](Americas/) | hspIndigenousAmerica | 78 |
+| [Hardy](Hardy/) | Hardy strains | 55 |
+| [Okinawa](Okinawa/) | hspEAsia strains flagged as Okinawa | 84 |
+
+The 84 Okinawa strains are shown separately from the hspEAsia panel. The five figures contain 5,183 strains and, together with the original four-population plot, cover 9,164 unique strains.
+
+Each folder contains a 300 dpi PNG, a PDF and the strain order for each panel. See [population_counts.tsv](population_counts.tsv) for counts by panel.
+
+## Regenerate the figures
+
+```bash
+Rscript plot_remaining_populations_A4_NEW234.R output_directory
+```
+
+The script reads the classified 30-site RData file, strain metadata and ancestry tables from local project paths. Set those input paths in the script if running it on another machine.
