@@ -20,6 +20,6 @@ This repository contains scripts, analysis notes, and selected figures for our s
 | [08.cagPAI dynamic](08.cagPAI%20dynamic/) | Analyses and plots of coadaptation dynamics |
 | [09_vacA_typing](09_vacA_typing/) and [010_patA_typing](010_patA_typing/) | Locus-specific typing |
 | [11_clonal_analysis_and_dating](11_clonal_analysis_and_dating/) | Clonal analysis and molecular dating |
-| [12_Extended_Data](12_Extended_Data/) | Phylogenetic trees shown in Extended Data Figs. 2 and 3 |
+| [12_Extended_Data](12_Extended_Data/) | Ancestory_heatmap shown in Extended Data Figs. 1（in the folder); Phylogenetic trees  2 and 3 
 
 See the manuscript Methods for the study design and the notes in each folder for details of the corresponding analysis.
